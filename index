@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Beauty Atelier | Academia de Belleza Profesional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#303030",
+                    "surface-tint": "#6b5a5f",
+                    "primary": "#6b5a5f",
+                    "on-tertiary-fixed": "#1c1c1a",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffdea5",
+                    "inverse-on-surface": "#f3f0f0",
+                    "tertiary-fixed": "#e5e2de",
+                    "on-tertiary-container": "#686764",
+                    "surface-container": "#f0eded",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e1",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1b1c1c",
+                    "outline-variant": "#d0c3c6",
+                    "on-primary-fixed-variant": "#524348",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#eae7e7",
+                    "secondary": "#775a19",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary-container": "#746368",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary-container": "#785a1a",
+                    "primary-fixed-dim": "#d7c1c7",
+                    "on-surface-variant": "#4d4447",
+                    "tertiary": "#5f5e5b",
+                    "on-secondary-fixed": "#261900",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#f4dde3",
+                    "surface": "#fcf9f8",
+                    "inverse-primary": "#d7c1c7",
+                    "outline": "#7f7477",
+                    "background": "#fcf9f8",
+                    "on-background": "#1b1c1c",
+                    "tertiary-container": "#e9e6e2",
+                    "on-primary-fixed": "#24181c",
+                    "secondary-container": "#fed488",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "primary-container": "#f8e1e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-sm": "16px",
+                    "stack-lg": "64px",
+                    "base": "8px",
+                    "stack-md": "32px",
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-shadow {
+            box-shadow: 0 10px 40px -10px rgba(119, 90, 25, 0.08);
+        }
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(252, 249, 248, 0.95) 30%, rgba(252, 249, 248, 0.4) 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 200px;
+        }
+        .accordion-item.active .icon-rotate {
+            transform: rotate(180deg);
+        }
+        #mobile-menu-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- Header (TopAppBar) -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+<nav class="max-w-container-max mx-auto px-6 md:px-margin-desktop flex justify-between items-center h-20">
+<div class="font-display-lg text-headline-sm text-primary">Beauty Atelier</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#cursos">Cursos</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#beneficios">Beneficios</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#galeria">Galería</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#contacto">Contacto</a>
+<button class="bg-secondary text-white px-8 py-3 rounded-full font-label-caps text-label-caps hover:opacity-80 transition-opacity">Enroll Now</button>
+</div>
+<button class="md:hidden text-primary z-[60]" id="menu-toggle-btn" onclick="toggleMenu()">
+<span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</nav>
+</header>
+<!-- Mobile Menu Overlay -->
+<div class="fixed inset-0 bg-surface z-[55] flex flex-col items-center justify-center gap-8 transition-all duration-300 opacity-0 pointer-events-none -translate-y-4" id="mobile-menu-overlay">
+<a class="font-display-lg text-headline-md text-primary hover:text-secondary transition-colors" href="#cursos" onclick="toggleMenu()">Cursos</a>
+<a class="font-display-lg text-headline-md text-primary hover:text-secondary transition-colors" href="#beneficios" onclick="toggleMenu()">Beneficios</a>
+<a class="font-display-lg text-headline-md text-primary hover:text-secondary transition-colors" href="#galeria" onclick="toggleMenu()">Galería</a>
+<a class="font-display-lg text-headline-md text-primary hover:text-secondary transition-colors" href="#contacto" onclick="toggleMenu()">Contacto</a>
+<button class="bg-secondary text-white px-12 py-4 rounded-full font-label-caps text-label-caps hover:opacity-80 transition-opacity mt-4">Enroll Now</button>
+</div>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover object-center" data-alt="A high-end beauty professional with immaculate makeup and hair, working in a sun-drenched, minimalist studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVXFvoWbc1MIvFT2QUdjhHEGZC2AOpb8fknHGnovN_TBLLBJHCRr1oPvPaH1zwgNotyFQLKqUfU5fZH6_DhM6MtbBJaQ43Ej6GjweaUxN8zfqvSNBY_9vh8yaPKoH8jDvLy-7rhvAobbQNsQqL_Ez08zsewlVWFXV3eHMwv2F8L-UEq_RL-DO6Z76QyTaCdBNjbu6LfVfvJ3G3hg2FAOHGmkIwtuQF2W-V5xM3Vhcupq2nWY9oEYpFCKjB2fWnb3hHuzQWqdBLiiR1"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin-desktop w-full">
+<div class="max-w-2xl">
+<span class="font-label-caps text-label-caps text-secondary mb-4 block">EXCELENCIA EN FORMACIÓN</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Transforma tu Pasión en una Carrera Profesional</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Cursos especializados en Cejas, Pestañas y Faciales con certificación internacional para destacar en el mundo de la estética.</p>
+</div>
+</div>
+</section>
+<!-- Presentation Section -->
+<section class="py-stack-lg bg-surface">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="aspect-[4/5] overflow-hidden luxury-shadow rounded-none">
+<img class="w-full h-full object-cover" data-alt="Close up of a professional beauty artist's hands delicately applying treatment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVPGZEeGlwutwpSriw09BrL1Grz04LMjNoH0U3H14SzOYmp2UetArgi438flaXV6u1u7-hJ836pfda0Y98F0k2Y1IIKFxXHhrCA5x-RL8tHFtEJ6KmsVETif_7QHcOKGZcy1wo61Hk4z0CUVDuit4xuLPL_ip746h-YKbNe2CbtxmPaaUwxfeZ3NthCoEbskFTBeyexkSCkzC_9kF-DMrz6o36jf3PgBvLop6z94Ojmxc-pg76X0fC_FCsB4nMseOKOPqaELoeBlYS"/>
+</div>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-secondary-container rounded-[24px] -z-10 hidden md:block"></div>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Pasión por la Maestría, Dedicación a tu Éxito</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">En Beauty Atelier, no solo enseñamos técnicas; forjamos artistas. Con más de una década de experiencia en el sector del lujo, nuestro método educativo combina la precisión técnica con una visión artística única.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Nuestra misión es empoderar a la próxima generación de profesionales de la belleza, brindándoles las herramientas necesarias para construir un negocio rentable y prestigioso desde el primer día.</p>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<div class="text-secondary font-display-lg text-headline-md mb-1">10+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">AÑOS DE EXPERIENCIA</div>
+</div>
+<div>
+<div class="text-secondary font-display-lg text-headline-md mb-1">500+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">GRADUADAS EXITOSAS</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Courses Section -->
+<section class="py-stack-lg bg-surface-container-low" id="cursos">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Nuestras Especializaciones</h2>
+<div class="w-24 h-1 bg-secondary mx-auto"></div>
+</div>
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop grid md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden luxury-shadow transition-transform hover:-translate-y-2 flex flex-col">
+<div class="h-64 relative">
+<img class="w-full h-full object-cover" data-alt="macro shot of perfectly shaped eyebrows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBigCT1GF3k4FDh-I8nZrL0_RFlu327-UWJGrTvzxMYmIyBZ4xgcDf9hPLLpygQj28cPReoUGoEWjq2oBtzRJMEjSTQz9iIQlEK1Q9e28iz-WKhTJZH4IaAcjyJu-XqTSMIdafkj5Hjx-0CFaA3_H1QQRg9dxUsjuGjN1Sx4S-DCMbyieSaocMeChlmkOPJzadvCbC6WzngAB9uM-39QoeZ6uTg_GQtxon7vCSYjrtVY69ns1gzLZ6Wv3fkqGI8Kdymo0pe4NBGD0pA"/>
+<div class="absolute top-4 right-4 bg-secondary text-white px-4 py-1 rounded-full font-label-caps text-[10px]">MÁS POPULAR</div>
+</div>
+<div class="p-8 flex-grow flex flex-col"><h3 class="font-headline-sm text-headline-sm text-primary mb-4 text-center">Eyebrow Masterclass</h3><div class="space-y-4 mb-8 flex-grow text-left"><div class="flex flex-col gap-1"><span class="font-label-caps text-[10px] text-secondary">PRECIO</span><span class="text-headline-sm text-primary font-bold">$150</span></div><div class="grid grid-cols-2 gap-4 py-3 border-y border-outline-variant/20"><div class="flex flex-col"><span class="font-label-caps text-[10px] text-on-surface-variant">DURACIÓN</span><span class="font-body-md text-sm font-semibold">2 DÍAS</span></div><div class="flex flex-col"><span class="font-label-caps text-[10px] text-on-surface-variant">FRECUENCIA</span><span class="font-body-md text-sm font-semibold">Intensivo Diário</span></div></div><div><span class="font-label-caps text-[10px] text-secondary block mb-2">TEMARIO</span><ul class="space-y-2"><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Diseño y Simetría Facial</li><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Mapping Profesional</li><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Técnicas de Henna</li></ul></div><div class="flex items-center gap-2 pt-2 text-primary"><span class="material-symbols-outlined text-sm">workspace_premium</span><span class="font-label-caps text-[10px] font-bold">Incluye Diploma Avalado</span></div></div><button class="w-full py-4 bg-primary text-white rounded-xl font-label-caps text-label-caps hover:bg-secondary transition-all">INSCRIBIRME</button></div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden luxury-shadow transition-transform hover:-translate-y-2 flex flex-col">
+<div class="h-64 relative">
+<img class="w-full h-full object-cover" data-alt="detailed view of long eyelash extensions" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGC_NVXZHnci2bkepXRv-QI3B-CPRlNsZFMH0XBwL7jnMkW3ePBj1cJ7NDgtFPA-g9KjUKyUOxo7rfUGygOHMQH7Rez7KRHRbSc4bV6DudiAz52mW2cXe0c-mHVZ54QR5MefirqzMkQLrBIakYuccfhw-OhMf62Jvz3biUz-ed4JE8cFVTzcbGVHHX0E0yztVtriq4G1yKcBWsuEDhw3SnWO0Dw99aTLMwP2hX78wLmDgKRPSDANc_v9ZZa5DTFU6qG9JvQKbxpE2s"/>
+</div>
+<div class="p-8 flex-grow flex flex-col"><h3 class="font-headline-sm text-headline-sm text-primary mb-4 text-center">Eyelash Extensions</h3><div class="space-y-4 mb-8 flex-grow text-left"><div class="flex flex-col gap-1"><span class="font-label-caps text-[10px] text-secondary">PRECIO</span><span class="text-headline-sm text-primary font-bold">$200</span></div><div class="grid grid-cols-2 gap-4 py-3 border-y border-outline-variant/20"><div class="flex flex-col"><span class="font-label-caps text-[10px] text-on-surface-variant">DURACIÓN</span><span class="font-body-md text-sm font-semibold">3 DÍAS</span></div><div class="flex flex-col"><span class="font-label-caps text-[10px] text-on-surface-variant">FRECUENCIA</span><span class="font-body-md text-sm font-semibold">Intensivo Diário</span></div></div><div><span class="font-label-caps text-[10px] text-secondary block mb-2">TEMARIO</span><ul class="space-y-2"><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Técnica Clásica (1x1)</li><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Volumen Ruso y Americano</li><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Salud Ocular y Adhesivos</li></ul></div><div class="flex items-center gap-2 pt-2 text-primary"><span class="material-symbols-outlined text-sm">workspace_premium</span><span class="font-label-caps text-[10px] font-bold">Incluye Diploma Avalado</span></div></div><button class="w-full py-4 bg-primary text-white rounded-xl font-label-caps text-label-caps hover:bg-secondary transition-all">INSCRIBIRME</button></div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden luxury-shadow transition-transform hover:-translate-y-2 flex flex-col">
+<div class="h-64 relative">
+<img class="w-full h-full object-cover" data-alt="professional skincare specialist applying a facial mask" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb2jdP1PpQJGHcnzAyy3ICfvMif0Fj3NQ18wI-AVAE9Oq2kB0XztExAYyztmlC58dYBS-PEL4H-2DTrGFDT9Qhy2UHtuLy75FwX9HopbVl1FNtK6RwYeWoFWq8DxoxwBGolxXcrPtyIIWBaZ3KFfenqiyuErAnxnwD3Vthlypiu4OhfKkMaDdLzarSeY1I2VQXzZn7t0XdOt1IoehDRO5bfPd7mfB71NnLhdOG0Csvz8WlLqkn71bIbE1r6oRFUSny6BdudQRHvMfa"/>
+</div>
+<div class="p-8 flex-grow flex flex-col"><h3 class="font-headline-sm text-headline-sm text-primary mb-4 text-center">Professional Facials</h3><div class="space-y-4 mb-8 flex-grow text-left"><div class="flex flex-col gap-1"><span class="font-label-caps text-[10px] text-secondary">PRECIO</span><span class="text-headline-sm text-primary font-bold">$250</span></div><div class="grid grid-cols-2 gap-4 py-3 border-y border-outline-variant/20"><div class="flex flex-col"><span class="font-label-caps text-[10px] text-on-surface-variant">DURACIÓN</span><span class="font-body-md text-sm font-semibold">4 DÍAS</span></div><div class="flex flex-col"><span class="font-label-caps text-[10px] text-on-surface-variant">FRECUENCIA</span><span class="font-body-md text-sm font-semibold">Intensivo Diário</span></div></div><div><span class="font-label-caps text-[10px] text-secondary block mb-2">TEMARIO</span><ul class="space-y-2"><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Análisis de Tipos de Piel</li><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Tratamientos Hidratantes</li><li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary text-xs">check_circle</span>Protocolos de Higiene</li></ul></div><div class="flex items-center gap-2 pt-2 text-primary"><span class="material-symbols-outlined text-sm">workspace_premium</span><span class="font-label-caps text-[10px] font-bold">Incluye Diploma Avalado</span></div></div><button class="w-full py-4 bg-primary text-white rounded-xl font-label-caps text-label-caps hover:bg-secondary transition-all">INSCRIBIRME</button></div>
+</div>
+</div>
+</section>
+<!-- Benefits Section -->
+<section class="py-stack-lg bg-surface" id="beneficios">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop grid md:grid-cols-3 gap-12">
+<div class="text-center group">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl">person_pin</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Instrucción Personalizada</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Grupos reducidos para garantizar que cada estudiante reciba la atención y corrección técnica necesaria.</p>
+</div>
+<div class="text-center group">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl">medical_services</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Kit de Inicio Completo</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Te entregamos productos de gama profesional para que comiences a trabajar de inmediato tras el curso.</p>
+</div>
+<div class="text-center group">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl">workspace_premium</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Certificación Internacional</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Diploma avalado que certifica tus competencias a nivel global en la industria de la belleza.</p>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-stack-lg bg-surface-container overflow-hidden" id="galeria">
+<div class="w-full mb-12 px-6">
+<h2 class="font-headline-md text-headline-md text-primary text-center">Nuestra Academia en Acción</h2>
+</div>
+<div class="w-full">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-0.5 w-full">
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Professional aesthetic clinic setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVXFvoWbc1MIvFT2QUdjhHEGZC2AOpb8fknHGnovN_TBLLBJHCRr1oPvPaH1zwgNotyFQLKqUfU5fZH6_DhM6MtbBJaQ43Ej6GjweaUxN8zfqvSNBY_9vh8yaPKoH8jDvLy-7rhvAobbQNsQqL_Ez08zsewlVWFXV3eHMwv2F8L-UEq_RL-DO6Z76QyTaCdBNjbu6LfVfvJ3G3hg2FAOHGmkIwtuQF2W-V5xM3Vhcupq2nWY9oEYpFCKjB2fWnb3hHuzQWqdBLiiR1"/>
+</div>
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Bright airy beauty academy classroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLHUv70jv33a6WoVhSbrs92bt3zw8Q1CUvUCQ2jKkB_GoLBEEsS6gVzTdVS9fsS_9a3OLPWROQSnkF2vyhlVRA70a8FzxQEe_BkOhD6u-ewIAMcgzMknmqeKWOIEBwxSIwT0mrMiBvaV1KDcuONFVWlapUBVogU6wn9ZNFf7vmavbWc9lcmuZous-UoanKXmojKtJuntkOqTaQ8rK67IefqfKcApInCpl-Rg3XSX3PbpRAlE_2qhkIApFQqYOeTpnKZdlmB4gP3hoZ"/>
+</div>
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Premium cosmetic brushes on marble" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJvI37ZN3maGJhzBD1tWI8alOZsgPvI78oio23u1SHC205fPiIf1A0qB_bPURVaAaCwxBMtopuzQ-k5Hdo5sKvcq_YXYuViqDCxftZkfZRK0oQEtBCH3ytHK-zyT2vhC_epL7AB1o1S9SZOxtECRQnr1nR6Budv8alYY8kRySpJ9JbZs426XjwYfjXKiZlw3WYTNBoDFpmXj_qs5Fnv97xjl7MnmPsjT4Ltb_0DCW3AXFcnvAm54VSlVQXHsW2mxKbBPOQACI1XRE1"/>
+</div>
+<div class="aspect-square overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Group of smiling students with certificates" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxsFZZkIP9qjJajLI6VY0PuQSRoIzm6JONlzCAiMQi1XhMHY9Ga8KdORW3WGy9rIof683Cn1vPINI1SQvmlVrzSteuZCCme3JuvrU0igMZcDDl5jUespQhwm7xCBVURaQ2LcQfw62gxZsBmxjN4-Jva8bhZ-REB8k6wXlIdOjfjy4dtH32Q4pnMmt2gwhG7Nac349I850qUPCmL_H_6hhcilfLgEc9009ZqQfv5zxUADBGEFkK5BeYHCnXUXQiKppCOzuyeADi7Iy0"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-stack-lg bg-surface">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop grid md:grid-cols-3 gap-8">
+<div class="p-8 rounded-[24px] bg-white luxury-shadow flex flex-col">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8 flex-grow">"La mejor inversión que he hecho. Las profesoras son increíblemente pacientes y el kit que me dieron es de excelente calidad. Ya tengo mis primeras clientas."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Elena Martínez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy4DbyoCRFZU72I_uuXmBuBzp8U63r6ncXgftFF7QPKSiQmEtHXX4gSDTDv3u99ii_TOTV3aVUshfgTazT5Doyk7LXh3nZ5mnI6-cK5Xdz8eMdcHqkQ5z8ws-NRf61xZe9-zM5bHqUro4vAyfgxHVuB0NLC2K-tjR0kkRDgxpj0zeXrWhe3CXTli2-kpZhZBv__2QK-7m4FCD2ZiDcQDvRlra0SAcByngbJZtxuNRLnFCSy9kybLPRV0_HGX7kzhymD5UUb3EO_Lmq"/>
+<div>
+<div class="font-bold text-primary">Elena Martínez</div>
+<div class="text-xs text-on-surface-variant font-label-caps">EGRESADA MASTERCLASS CEJAS</div>
+</div>
+</div>
+</div>
+<div class="p-8 rounded-[24px] bg-white luxury-shadow flex flex-col">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8 flex-grow">"El curso de pestañas superó mis expectativas. El enfoque en la seguridad y salud ocular me dio mucha confianza para empezar a trabajar."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Sofía Rodríguez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHEL2l2hnw5mkfbfvoR70p2aQ6ae9sXuM02ZXPFKDk_imsM_jXljoHhuHqGK1TZumnYyl_wyQCowF9F36EYap5z_A9m2xOrVqnKFWdCMTD3p-pVdbEptaLToLuMy1JZCScmPmxj3dKmPNTpsRe8XyBxAHY-1D8ryMMWF4Gfu4jDk_ZA9eRY_u8TImxBHOVL8irMSSu_ssQmfbZjPAR6rGeKxuFbfWXR4CuAgutIWu4Whb1KZfHQEqjlTwnDQgwax9PZoU5bVMLIfDn"/>
+<div>
+<div class="font-bold text-primary">Sofía Rodríguez</div>
+<div class="text-xs text-on-surface-variant font-label-caps">EGRESADA EXTENSIONES</div>
+</div>
+</div>
+</div>
+<div class="p-8 rounded-[24px] bg-white luxury-shadow flex flex-col">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8 flex-grow">"Gracias a Beauty Atelier abrí mi propio espacio de faciales. La asesoría de negocio que nos dieron al final fue la clave para mi emprendimiento."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Isabella Conti" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrh0oaAhy4kGk6jz4ML1ZMbiYZrcrtum2D2TnGfd3zPqQnm0cWfV_sF10p0JDsPKEtvhAuEBfATkTz22_0xzhOpLuxYlphGlpnaDhMz3W0Zw-_Aa2bKWSXDABOXV6yrlkdUzyEMK8i1t5MpVU5uHKotnBC0l971BeFQer9bt3kyT1ZgRF9PAygHiUPuV-rziTVC-bSaddPrJd4TcXi_qcv7A5ZKz9wqKVCc6pJBDPt2ueGzhN1Kdb8ISiydTpRjWVCZytHcYRM-v08"/>
+<div>
+<div class="font-bold text-primary">Isabella Conti</div>
+<div class="text-xs text-on-surface-variant font-label-caps">EGRESADA FACIALES</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ & Contact Combined Section -->
+<section class="py-stack-lg bg-surface-container-low" id="contacto">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<div class="grid md:grid-cols-2 gap-16 lg:gap-20">
+<!-- Left Column: FAQ -->
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-12">Preguntas Frecuentes</h2>
+<div class="space-y-4">
+<div class="accordion-item bg-white rounded-2xl luxury-shadow">
+<button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-on-surface">¿Necesito experiencia previa?</span>
+<span class="material-symbols-outlined icon-rotate transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<p class="px-8 pb-6 text-on-surface-variant">No, nuestros cursos están diseñados tanto para principiantes desde cero como para profesionales que deseen perfeccionar su técnica.</p>
+</div>
+</div>
+<div class="accordion-item bg-white rounded-2xl luxury-shadow">
+<button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-on-surface">¿Los materiales están incluidos?</span>
+<span class="material-symbols-outlined icon-rotate transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<p class="px-8 pb-6 text-on-surface-variant">Sí, todos nuestros cursos incluyen un kit inicial de nivel profesional con todo lo necesario para tus prácticas y primeros servicios.</p>
+</div>
+</div>
+<div class="accordion-item bg-white rounded-2xl luxury-shadow">
+<button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-on-surface">¿Recibiré un certificado al finalizar?</span>
+<span class="material-symbols-outlined icon-rotate transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<p class="px-8 pb-6 text-on-surface-variant">Absolutamente. Recibirás un diploma certificado por Beauty Atelier que avala tus horas de formación y competencias técnicas.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Contact -->
+<div class="flex flex-col">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Empieza tu Viaje Hoy</h2>
+<form class="space-y-6">
+<div>
+<input class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 py-4 font-body-md text-on-surface transition-colors placeholder:text-on-surface-variant/50" placeholder="Nombre Completo" type="text"/>
+</div>
+<div>
+<input class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 py-4 font-body-md text-on-surface transition-colors placeholder:text-on-surface-variant/50" placeholder="Correo Electrónico" type="email"/>
+</div>
+<div>
+<textarea class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 py-4 font-body-md text-on-surface transition-colors placeholder:text-on-surface-variant/50 resize-none" placeholder="¿En qué curso estás interesada?" rows="4"></textarea>
+</div>
+<button class="bg-primary text-white px-12 py-4 rounded-full font-label-caps text-label-caps hover:bg-secondary transition-all">ENVIAR MENSAJE</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#1a1716] border-t border-white/10">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop py-stack-lg">
+<div class="grid gap-12 w-full mb-16 lg:grid-cols-[1.5fr_3fr] lg:gap-16">
+<div class="flex flex-col gap-6">
+<div class="font-display-lg text-headline-sm text-surface-bright">Beauty Atelier</div>
+<p class="font-body-md text-body-md text-surface-variant opacity-80">Elevando el estándar de la educación estética a través de la maestría técnica y la visión artística.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-12 md:col-span-1">
+<div class="flex flex-col gap-6">
+<h4 class="font-headline-sm text-label-caps text-secondary-fixed tracking-wider uppercase">Información de Contacto</h4>
+<ul class="space-y-4">
+<li class="flex items-start gap-3 text-surface-variant"><span class="material-symbols-outlined text-secondary-fixed text-xl">location_on</span><span class="font-body-md text-sm">Av. de la Belleza 123, Madrid</span></li>
+<li class="flex items-center gap-3 text-surface-variant"><span class="material-symbols-outlined text-secondary-fixed text-xl">call</span><span class="font-body-md text-sm">+34 912 345 678</span></li>
+<li class="flex items-center gap-3 text-surface-variant"><span class="material-symbols-outlined text-secondary-fixed text-xl">mail</span><span class="font-body-md text-sm">hola@beautyatelier.com</span></li>
+</ul>
+</div>
+<div class="flex flex-col gap-6">
+<h4 class="font-headline-sm text-label-caps text-secondary-fixed tracking-wider uppercase">Síguenos</h4>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-secondary-fixed/50 text-secondary-fixed flex items-center justify-center hover:bg-secondary-fixed hover:text-[#1a1716] transition-all" href="#"><span class="material-symbols-outlined text-xl">photo_camera</span></a>
+<a class="w-10 h-10 rounded-full border border-secondary-fixed/50 text-secondary-fixed flex items-center justify-center hover:bg-secondary-fixed hover:text-[#1a1716] transition-all" href="#"><span class="material-symbols-outlined text-xl">facebook</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<h4 class="font-headline-sm text-label-caps text-secondary-fixed tracking-wider uppercase">Nuestra Excelencia</h4>
+<ul class="space-y-4">
+<li class="text-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">verified</span><span class="font-body-md text-sm">Certificación Internacional</span></li>
+<li class="text-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">inventory_2</span><span class="font-body-md text-sm">Kits de Calidad Premium</span></li>
+<li class="text-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">psychology_alt</span><span class="font-body-md text-sm">Mentoría Individual</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+<p class="font-body-md text-sm text-surface-variant opacity-60">© 2024 Beauty Atelier Education. All rights reserved.</p>
+<div class="flex gap-6"><span class="font-body-md text-sm text-surface-variant opacity-60">Hecho con pasión por el arte</span></div>
+</div>
+</div>
+</footer>
+<!-- Floating WhatsApp -->
+<a class="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl z-[60] hover:scale-110 transition-transform active:scale-95 group" href="https://wa.me/123456789">
+<span class="material-symbols-outlined text-3xl" style='font-variation-settings: "FILL" 1;'>chat</span>
+<span class="absolute right-full mr-4 bg-white text-on-surface px-4 py-2 rounded-xl text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg border border-outline-variant/20">¿Dudas? Chatea con nosotros</span>
+</a>
+<script>
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+            
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        function toggleMenu() {
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const menuIcon = document.getElementById('menu-icon');
+            const isOpen = overlay.classList.contains('open');
+            
+            if (isOpen) {
+                overlay.classList.remove('open');
+                menuIcon.textContent = 'menu';
+                document.body.style.overflow = '';
+            } else {
+                overlay.classList.add('open');
+                menuIcon.textContent = 'close';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow-md');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('py-2', 'shadow-md');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+</body></html>
